@@ -1,0 +1,57 @@
+http:
+  routers:
+    user-service:
+      rule: "PathPrefix(`/api/users`) || PathPrefix(`/api/admin/users`)"
+      service: user-service
+      entryPoints:
+        - web
+
+    question-service:
+      rule: "PathPrefix(`/api/questions`) || PathPrefix(`/api/categories`) || PathPrefix(`/api/collections`)"
+      service: question-service
+      entryPoints:
+        - web
+
+    practice-service:
+      rule: "PathPrefix(`/api/practices`)"
+      service: practice-service
+      entryPoints:
+        - web
+
+    ai-service:
+      rule: "PathPrefix(`/api/ai`)"
+      service: ai-service
+      entryPoints:
+        - web
+
+    analytics-service:
+      rule: "PathPrefix(`/api/analytics`) || PathPrefix(`/api/admin/dashboard`)"
+      service: analytics-service
+      entryPoints:
+        - web
+
+  services:
+    user-service:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8001"
+
+    question-service:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8002"
+
+    practice-service:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8003"
+
+    ai-service:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8004"
+
+    analytics-service:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8005"
